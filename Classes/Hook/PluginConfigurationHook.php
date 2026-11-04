@@ -34,11 +34,15 @@ class PluginConfigurationHook extends AbstractConfigurationHook
 		);
 	}
 
-	public function getSortFields(array &$params): void
+	public function getEntityFields(array &$params): void
 	{
 		$rowUid = ((int)$params['row']['uid'] ?: 0) ?: null;
-
 		$this->getFields($params, [static::ALL_TYPES], $rowUid);
+	}
+
+	public function getSortFields(array &$params): void
+	{
+		$this->getEntityFields($params);
 
 		$params['items'] = [
 			[
@@ -47,6 +51,21 @@ class PluginConfigurationHook extends AbstractConfigurationHook
 			],
 			...$params['items'],
 		];
+	}
+
+	public function getOutputs(array &$params): void
+	{
+		$outputs = $this->outputFactory->getOutputs();
+
+		$params['items'] = array_values(
+			array_map(
+				fn ($output) => [
+					'value' => $output,
+					'label' => $this->outputFactory->getOutputLabel($output),
+				],
+				$outputs,
+			)
+		);
 	}
 
 	private function getRepositoryLabel(

@@ -197,6 +197,43 @@
 				</el>
 			</ROOT>
 		</sDisplay>
+		<sOutput>
+			<ROOT>
+				<sheetTitle>LLL:EXT:ll_anthology/Resources/Private/Language/locallang_be.xlf:output</sheetTitle>
+				<type>array</type>
+				<el>
+					<settings.enableOutputs>
+						<label>LLL:EXT:ll_anthology/Resources/Private/Language/locallang_be.xlf:output.enableOutputs</label>
+						<description>LLL:EXT:ll_anthology/Resources/Private/Language/locallang_be.xlf:output.enableOutputs.description</description>
+						<displayCond>FIELD:sDEF.settings.mode:=:list</displayCond>
+						<onChange>reload</onChange>
+						<exclude>true</exclude>
+						<config>
+							<type>select</type>
+							<renderType>selectMultipleSideBySide</renderType>
+							<itemsProcFunc>LiquidLight\Anthology\Hook\PluginConfigurationHook->getOutputs</itemsProcFunc>
+						</config>
+					</settings.enableOutputs>
+					<settings.allowOutputFields>
+						<label>LLL:EXT:ll_anthology/Resources/Private/Language/locallang_be.xlf:output.allowOutputFields</label>
+						<description>LLL:EXT:ll_anthology/Resources/Private/Language/locallang_be.xlf:output.allowOutputFields.description</description>
+						<displayCond>
+							<and>
+								<value1>FIELD:sOutput.settings.enableOutputs:REQ:true</value1>
+								<value2>FIELD:sDEF.settings.mode:=:list</value2>
+							</and>
+						</displayCond>
+						<exclude>true</exclude>
+						<config>
+							<type>select</type>
+							<renderType>selectMultipleSideBySide</renderType>
+							<itemsProcFunc>LiquidLight\Anthology\Hook\PluginConfigurationHook->getEntityFields</itemsProcFunc>
+							<minitems>1</minitems>
+						</config>
+					</settings.allowOutputFields>
+				</el>
+			</ROOT>
+		</sOutput>
 		<sFilters>
 			<ROOT>
 				<sheetTitle>LLL:EXT:ll_anthology/Resources/Private/Language/locallang_be.xlf:filters</sheetTitle>

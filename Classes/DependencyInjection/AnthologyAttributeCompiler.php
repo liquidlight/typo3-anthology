@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace LiquidLight\Anthology\DependencyInjection;
 
 use LiquidLight\Anthology\Attribute\AsAnthologyFilter;
+use LiquidLight\Anthology\Attribute\AsAnthologyOutput;
 use LiquidLight\Anthology\Attribute\AsAnthologyRepository;
 use LiquidLight\Anthology\Registry\AnthologyFilterRegistry;
+use LiquidLight\Anthology\Registry\AnthologyOutputRegistry;
 use LiquidLight\Anthology\Registry\AnthologyRepositoryRegistry;
 use ReflectionClass;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
@@ -18,6 +20,7 @@ final class AnthologyAttributeCompiler implements CompilerPassInterface
 	{
 		$filterRegistryDefinition = $container->findDefinition(AnthologyFilterRegistry::class);
 		$repositoryRegistryDefinition = $container->findDefinition(AnthologyRepositoryRegistry::class);
+		$outputRegistryDefinition = $container->findDefinition(AnthologyOutputRegistry::class);
 
 		foreach ($container->getDefinitions() as $definition) {
 			$className = $definition->getClass();
@@ -43,6 +46,14 @@ final class AnthologyAttributeCompiler implements CompilerPassInterface
 			// Repositories
 			foreach ($reflection->getAttributes(AsAnthologyRepository::class) as $attribute) {
 				$repositoryRegistryDefinition->addMethodCall(
+					'add',
+					[$className]
+				);
+			}
+
+			// Outputs
+			foreach ($reflection->getAttributes(AsAnthologyOutput::class) as $output) {
+				$outputRegistryDefinition->addMethodCall(
 					'add',
 					[$className]
 				);
