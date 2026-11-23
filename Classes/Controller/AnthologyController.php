@@ -11,6 +11,7 @@ use LiquidLight\Anthology\Events\BeforeAnthologySingleViewRenderEvent;
 use LiquidLight\Anthology\Events\BeforeGetRecordsEvent;
 use LiquidLight\Anthology\Factory\FilterFactory;
 use LiquidLight\Anthology\Factory\RepositoryFactory;
+use LiquidLight\Anthology\Provider\MetaDescriptionProvider;
 use LiquidLight\Anthology\Provider\PageTitleProvider;
 use Psr\Http\Message\ResponseInterface;
 use ReflectionClass;
@@ -54,7 +55,8 @@ class AnthologyController extends ActionController
 		protected FilterRepository $filterRepository,
 		protected PageTitleProvider $pageTitleProvider,
 		protected RecordHrefLangEventListener $recordHrefLangEventListener,
-		protected PackageManager $packageManager
+		protected PackageManager $packageManager,
+		protected MetaDescriptionProvider $metaDescriptionProvider
 	) {
 	}
 
@@ -138,6 +140,7 @@ class AnthologyController extends ActionController
 		$tableName = $this->repositoryFactory->getTcaName($this->getRepository());
 
 		$this->pageTitleProvider->setTitle($record, $tableName);
+		$this->metaDescriptionProvider->setDescription($record);
 		$this->recordHrefLangEventListener
 			->setTableName($tableName)
 			->setRecordUid($record->getUid() ?? 0)
