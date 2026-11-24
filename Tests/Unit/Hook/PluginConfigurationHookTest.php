@@ -6,6 +6,7 @@ namespace LiquidLight\Anthology\Tests\Unit\Hook;
 
 use LiquidLight\Anthology\Factory\FilterFactory;
 use LiquidLight\Anthology\Factory\OutputFactory;
+use LiquidLight\Anthology\Factory\PreFilterFactory;
 use LiquidLight\Anthology\Factory\RepositoryFactory;
 use LiquidLight\Anthology\Hook\AbstractConfigurationHook;
 use LiquidLight\Anthology\Hook\PluginConfigurationHook;
@@ -228,6 +229,7 @@ class PluginConfigurationHookTest extends TestCase
 
 		return new class (
 			$this->createMock(FilterFactory::class),
+			$this->createMock(PreFilterFactory::class),
 			$repositoryFactory,
 			$outputFactory ?? $this->createMock(OutputFactory::class),
 			$this->createFlexFormService(),
@@ -236,13 +238,14 @@ class PluginConfigurationHookTest extends TestCase
 		) extends PluginConfigurationHook {
 			public function __construct(
 				FilterFactory $filterFactory,
+				PreFilterFactory $preFilterFactory,
 				RepositoryFactory $repositoryFactory,
 				OutputFactory $outputFactory,
 				FlexFormService $flexFormService,
 				ConnectionPool $connectionPool,
 				private array &$recordedCalls
 			) {
-				parent::__construct($filterFactory, $repositoryFactory, $outputFactory, $flexFormService, $connectionPool);
+				parent::__construct($filterFactory, $preFilterFactory, $repositoryFactory, $outputFactory, $flexFormService, $connectionPool);
 			}
 
 			public function getFields(array &$params, array $allowedTypes, ?int $anthologyPluginUid = null): void

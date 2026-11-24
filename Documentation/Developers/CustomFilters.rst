@@ -137,7 +137,7 @@ Pre-filters (see :doc:`../Integrators/Filters`) let an integrator permanently re
 	use LiquidLight\Anthology\Attribute\AsAnthologyPreFilter;
 
 	#[AsAnthologyFilter('myextension_tag')]
-	#[AsAnthologyPreFilter]
+	#[AsAnthologyPreFilter('myextension_tag')]
 	class TagFilter extends AbstractFilter implements FilterInterface
 	{
 		// ...

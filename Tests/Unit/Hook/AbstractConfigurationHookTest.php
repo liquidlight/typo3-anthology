@@ -6,6 +6,7 @@ namespace LiquidLight\Anthology\Tests\Unit\Hook;
 
 use LiquidLight\Anthology\Factory\FilterFactory;
 use LiquidLight\Anthology\Factory\OutputFactory;
+use LiquidLight\Anthology\Factory\PreFilterFactory;
 use LiquidLight\Anthology\Factory\RepositoryFactory;
 use LiquidLight\Anthology\Hook\AbstractConfigurationHook;
 use PHPUnit\Framework\TestCase;
@@ -98,6 +99,7 @@ class AbstractConfigurationHookTest extends TestCase
 	{
 		$subject = new class (
 			$this->createMock(FilterFactory::class),
+			$this->createMock(PreFilterFactory::class),
 			$this->createMock(RepositoryFactory::class),
 			$this->createMock(OutputFactory::class),
 			$this->createFlexFormService(),
@@ -162,6 +164,7 @@ class AbstractConfigurationHookTest extends TestCase
 	{
 		return new class (
 			$this->createMock(FilterFactory::class),
+			$this->createMock(PreFilterFactory::class),
 			$this->createMock(RepositoryFactory::class),
 			$this->createMock(OutputFactory::class),
 			$this->createFlexFormService(),
@@ -171,6 +174,7 @@ class AbstractConfigurationHookTest extends TestCase
 		) extends AbstractConfigurationHook {
 			public function __construct(
 				FilterFactory $filterFactory,
+				PreFilterFactory $preFilterFactory,
 				RepositoryFactory $repositoryFactory,
 				OutputFactory $outputFactory,
 				FlexFormService $flexFormService,
@@ -178,7 +182,7 @@ class AbstractConfigurationHookTest extends TestCase
 				private readonly ?int $stubAnthologyPluginUid,
 				private readonly ?string $stubTcaTableName
 			) {
-				parent::__construct($filterFactory, $repositoryFactory, $outputFactory, $flexFormService, $connectionPool);
+				parent::__construct($filterFactory, $preFilterFactory, $repositoryFactory, $outputFactory, $flexFormService, $connectionPool);
 			}
 
 			protected function getAnthologyPluginUid(array $params): int
