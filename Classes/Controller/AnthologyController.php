@@ -258,6 +258,7 @@ class AnthologyController extends ActionController
 	protected function getPaginatedItems(): array
 	{
 		$currentPage = $this->request->hasArgument('currentPage')
+			&& (bool)($this->settings['enablePagination'] ?? false)
 			? (int)$this->request->getArgument('currentPage')
 			: 1;
 
