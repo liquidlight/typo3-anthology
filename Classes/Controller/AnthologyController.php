@@ -214,14 +214,14 @@ class AnthologyController extends ActionController
 		$partialRootPaths[] = $repositoryExtensionPath . 'Resources/Private/Partials/';
 
 		// Compile global Anthology paths configured in Typoscript
-		$layoutRootPaths = array_merge($layoutRootPaths, $this->settings['view']['layoutRootPaths'] ?? []);
-		$templateRootPaths = array_merge($templateRootPaths, $this->settings['view']['templateRootPaths'] ?? []);
-		$partialRootPaths = array_merge($partialRootPaths, $this->settings['view']['partialRootPaths'] ?? []);
+		$layoutRootPaths = array_replace($layoutRootPaths, $this->resolveRootPaths($this->settings['view']['layoutRootPaths'] ?? []));
+		$templateRootPaths = array_replace($templateRootPaths, $this->resolveRootPaths($this->settings['view']['templateRootPaths'] ?? []));
+		$partialRootPaths = array_replace($partialRootPaths, $this->resolveRootPaths($this->settings['view']['partialRootPaths'] ?? []));
 
 		// Compile model specific paths configured in Typoscript
-		$layoutRootPaths = array_merge($layoutRootPaths, $this->settings['view'][strtolower($modelName)]['layoutRootPaths'] ?? []);
-		$templateRootPaths = array_merge($templateRootPaths, $this->settings['view'][strtolower($modelName)]['templateRootPaths'] ?? []);
-		$partialRootPaths = array_merge($partialRootPaths, $this->settings['view'][strtolower($modelName)]['partialRootPaths'] ?? []);
+		$layoutRootPaths = array_replace($layoutRootPaths, $this->resolveRootPaths($this->settings['view'][strtolower($modelName)]['layoutRootPaths'] ?? []));
+		$templateRootPaths = array_replace($templateRootPaths, $this->resolveRootPaths($this->settings['view'][strtolower($modelName)]['templateRootPaths'] ?? []));
+		$partialRootPaths = array_replace($partialRootPaths, $this->resolveRootPaths($this->settings['view'][strtolower($modelName)]['partialRootPaths'] ?? []));
 
 		// Set compiled paths
 		$templatePaths->setLayoutRootPaths($layoutRootPaths);
@@ -232,6 +232,16 @@ class AnthologyController extends ActionController
 		if (!empty($this->settings['template'])) {
 			$this->view->getRenderingContext()->setControllerAction($this->settings['template']);
 		}
+	}
+
+	protected function resolveRootPaths(array $rootPaths): array
+	{
+		return array_filter(
+			array_map(
+				GeneralUtility::getFileAbsFileName(...),
+				$rootPaths
+			)
+		);
 	}
 
 	protected function getRepositoryPackageKey(): ?string
