@@ -21,6 +21,9 @@
 			<trans-unit id="tx_anthology_domain_model_filter.filter_type.date">
 				<source>Date</source>
 			</trans-unit>
+			<trans-unit id="tx_anthology_domain_model_filter.filter_type.curatedList">
+				<source>Curated list</source>
+			</trans-unit>
 
 			<trans-unit id="tx_anthology_domain_model_filter.display_mode">
 				<source>Display mode</source>

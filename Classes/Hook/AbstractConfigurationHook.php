@@ -111,7 +111,7 @@ abstract class AbstractConfigurationHook
 			return null;
 		}
 
-		return $this->repositoryFactory->getTcaName($anthologyPluginConfiguration['settings']['repository']);
+		return $this->repositoryFactory->getTcaName($anthologyPluginConfiguration['settings']['repository']) ?? null;
 	}
 
 	protected function getAnthologyPluginConfiguration(int $anthologyPluginUid): array

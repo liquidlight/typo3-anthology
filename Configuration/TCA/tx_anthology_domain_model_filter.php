@@ -27,6 +27,7 @@ $settingsDs = [
 	'llanthology_search' => 'FILE:EXT:ll_anthology/Configuration/FlexForms/Filter/Search.xml',
 	'llanthology_category' => 'FILE:EXT:ll_anthology/Configuration/FlexForms/Filter/Category.xml',
 	'llanthology_date' => 'FILE:EXT:ll_anthology/Configuration/FlexForms/Filter/Date.xml',
+	'llanthology_curatedlist' => 'FILE:EXT:ll_anthology/Configuration/FlexForms/Filter/CuratedList.xml',
 ];
 
 return [
@@ -200,6 +201,19 @@ return [
 					'config' => [
 						'ds' => $typo3Version >= 14
 							? $settingsDs['llanthology_date']
+							: $settingsDs
+						,
+					],
+				],
+			],
+		],
+		'llanthology_curatedlist' => [
+			'showitem' => $showItem,
+			'columnsOverrides' => [
+				'settings' => [
+					'config' => [
+						'ds' => $typo3Version >= 14
+							? $settingsDs['llanthology_curatedlist']
 							: $settingsDs
 						,
 					],
