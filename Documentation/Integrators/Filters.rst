@@ -88,6 +88,11 @@ Inverse category
 
 Inverse category filters work like Category filters, but in reverse: records in the selected category are *excluded* from the results. A record is excluded if it has the selected category, even if it also has other categories. It is configured in the same way as a Category filter, and is most useful as a pre-configured filter to hide a set of records from a list.
 
+Curated list
+------------
+
+Curated list filters restrict the list to a hand-picked set of records. Select the records to include in the filter; no other records will be listed. If no records are selected, nothing will be listed. This filter is only available as a pre-configured filter.
+
 Date
 ----
 
