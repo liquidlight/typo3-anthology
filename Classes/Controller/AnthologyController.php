@@ -11,6 +11,7 @@ use LiquidLight\Anthology\Events\BeforeAnthologySingleViewRenderEvent;
 use LiquidLight\Anthology\Events\BeforeGetRecordsEvent;
 use LiquidLight\Anthology\Factory\FilterFactory;
 use LiquidLight\Anthology\Factory\RepositoryFactory;
+use LiquidLight\Anthology\Provider\MetaTagProvider;
 use LiquidLight\Anthology\Provider\PageTitleProvider;
 use Psr\Http\Message\ResponseInterface;
 use ReflectionClass;
@@ -54,7 +55,8 @@ class AnthologyController extends ActionController
 		protected FilterRepository $filterRepository,
 		protected PageTitleProvider $pageTitleProvider,
 		protected RecordHrefLangEventListener $recordHrefLangEventListener,
-		protected PackageManager $packageManager
+		protected PackageManager $packageManager,
+		protected MetaTagProvider $metaTagProvider
 	) {
 	}
 
@@ -144,6 +146,7 @@ class AnthologyController extends ActionController
 		;
 
 		$this->view->assign('record', $record);
+		$this->metaTagProvider->assignMetaTags($record, $this->pageTitleProvider->getTitle());
 
 		$this->eventDispatcher->dispatch(
 			new BeforeAnthologySingleViewRenderEvent(

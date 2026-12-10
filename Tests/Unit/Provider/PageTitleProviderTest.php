@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiquidLight\Anthology\Tests\Unit\Provider;
 
 use LiquidLight\Anthology\Provider\PageTitleProvider;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use TYPO3\CMS\Core\PageTitle\AbstractPageTitleProvider;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
@@ -167,5 +168,113 @@ class PageTitleProviderTest extends TestCase
 		$this->subject->setTitle($record, 'test_table');
 
 		self::assertSame('Main Title Sub Title', $this->subject->getTitle());
+	}
+
+	/**
+	 * @covers \LiquidLight\Anthology\Provider\PageTitleProvider::setTitle
+	 * @uses \TYPO3\CMS\Core\Utility\GeneralUtility::underscoredToLowerCamelCase
+	 */
+	#[DataProvider('seoTitleProvider')]
+	public function testSetTitlePrefersTheSeoTitle(mixed $seoTitle, string $expected): void
+	{
+		$GLOBALS['TCA']['test_table'] = [
+			'ctrl' => [
+				'label' => 'headline',
+			],
+		];
+
+		$record = new class ($seoTitle) extends AbstractEntity {
+			public string $headline = 'Label title';
+
+			public function __construct(public mixed $seoTitle)
+			{
+			}
+		};
+
+		$this->subject->setTitle($record, 'test_table');
+
+		self::assertSame($expected, $this->subject->getTitle());
+	}
+
+	public static function seoTitleProvider(): array
+	{
+		return [
+			'seo title wins over the label' => ['SEO title', 'SEO title'],
+			'seo title is trimmed' => ['  SEO title ', 'SEO title'],
+			'blank seo title falls back to the label' => ['   ', 'Label title'],
+			'empty seo title falls back to the label' => ['', 'Label title'],
+			'null seo title falls back to the label' => [null, 'Label title'],
+			'markup-only seo title falls back to the label' => ['<br>&nbsp;', 'Label title'],
+			'markup and entities are removed from the seo title' => ['<b>Fish</b> &amp; chips', 'Fish & chips'],
+			'non-string seo title falls back to the label' => [['x'], 'Label title'],
+		];
+	}
+
+	/**
+	 * @covers \LiquidLight\Anthology\Provider\PageTitleProvider::setTitle
+	 * @uses \TYPO3\CMS\Core\Utility\GeneralUtility::underscoredToLowerCamelCase
+	 */
+	public function testResolveTitleUsesTheLabelWhenTheRecordHasNoSeoTitleProperty(): void
+	{
+		$GLOBALS['TCA']['test_table'] = [
+			'ctrl' => [
+				'label' => 'title',
+			],
+		];
+
+		$record = new class () extends AbstractEntity {
+			public string $title = 'Label title';
+		};
+
+		$this->subject->setTitle($record, 'test_table');
+
+		self::assertSame('Label title', $this->subject->getTitle());
+	}
+
+	/**
+	 * @covers \LiquidLight\Anthology\Provider\PageTitleProvider::setTitle
+	 * @uses \TYPO3\CMS\Core\Utility\GeneralUtility::underscoredToLowerCamelCase
+	 */
+	public function testSetTitleReducesTheLabelTitleToPlainText(): void
+	{
+		$GLOBALS['TCA']['test_table'] = [
+			'ctrl' => [
+				'label' => 'title',
+			],
+		];
+
+		$record = new class () extends AbstractEntity {
+			public string $title = "<em>Fish</em> &amp;\n  chips";
+		};
+
+		$this->subject->setTitle($record, 'test_table');
+
+		self::assertSame('Fish & chips', $this->subject->getTitle());
+	}
+
+	/**
+	 * @covers \LiquidLight\Anthology\Provider\PageTitleProvider::setTitle
+	 * @uses \TYPO3\CMS\Core\Utility\GeneralUtility::underscoredToLowerCamelCase
+	 * @uses \TYPO3\CMS\Core\Utility\GeneralUtility::trimExplode
+	 */
+	public function testSetTitleCollapsesTheGapLeftByAnEmptyAlternativeLabel(): void
+	{
+		$GLOBALS['TCA']['test_table'] = [
+			'ctrl' => [
+				'label' => 'title',
+				'label_alt' => 'subtitle',
+				'label_alt_force' => true,
+			],
+		];
+
+		$record = new class () extends AbstractEntity {
+			public string $title = 'Title';
+
+			public string $subtitle = '';
+		};
+
+		$this->subject->setTitle($record, 'test_table');
+
+		self::assertSame('Title', $this->subject->getTitle());
 	}
 }
