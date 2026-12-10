@@ -1,3 +1,13 @@
+# 3.3.2
+
+**10th December 2026**
+
+### Fix
+
+- Remove hreflang alternates for languages a record is not translated into (#105)
+- Resolve EXT: paths in AnthologyController's view root path settings (#113)
+- Prevent pagination argument overriding disabled pagination configuration (#114)
+
 # 3.3.1
 
 **18th November 2026**
