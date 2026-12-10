@@ -132,7 +132,7 @@ abstract class AbstractConfigurationHook
 		;
 
 		return $this->flexFormService->convertFlexFormContentToArray(
-			$queryBuilder->executeQuery()->fetchOne()
+			$queryBuilder->executeQuery()->fetchOne() ?: ''
 		);
 	}
 }
