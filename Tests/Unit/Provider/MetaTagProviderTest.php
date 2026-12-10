@@ -37,69 +37,21 @@ class MetaTagProviderTest extends TestCase
 	/**
 	 * @covers \LiquidLight\Anthology\Provider\MetaTagProvider::addTitle
 	 */
-	#[DataProvider('titleProvider')]
-	public function testAddTitle(?string $seoTitle, ?string $title, ?string $expected): void
+	public function testAddTitleAddsTheTitleAsOgTitle(): void
 	{
-		$this->createSubject()->addTitle($this->createRecord(seoTitle: $seoTitle, title: $title));
+		$this->createSubject()->addTitle('Fish & chips');
 
-		self::assertSame(
-			$expected === null ? [] : [['og:title', $expected, [], true]],
-			$this->recordedProperties
-		);
-	}
-
-	public static function titleProvider(): array
-	{
-		return [
-			'seo title wins over title' => ['SEO title', 'Title', 'SEO title'],
-			'title is used without a seo title' => [null, 'Title', 'Title'],
-			'blank seo title falls back to title' => ['  ', 'Title', 'Title'],
-			'seo title that is only markup falls back to title' => ['<br>', 'Title', 'Title'],
-			'markup and entities are removed' => ['<b>Fish</b> &amp; chips', null, 'Fish & chips'],
-			'whitespace is collapsed' => ["  Two \n lines ", null, 'Two lines'],
-			'nothing to use' => [null, null, null],
-			'only blank values' => ['', '   ', null],
-		];
+		self::assertSame([['og:title', 'Fish & chips', [], true]], $this->recordedProperties);
 	}
 
 	/**
 	 * @covers \LiquidLight\Anthology\Provider\MetaTagProvider::addTitle
 	 */
-	public function testAddTitleIgnoresRecordsWithoutTitleProperties(): void
+	public function testAddTitleSkipsAnEmptyTitle(): void
 	{
-		$this->createSubject()->addTitle(new class () extends AbstractEntity {
-		});
+		$this->createSubject()->addTitle('');
 
 		self::assertSame([], $this->recordedProperties);
-	}
-
-	/**
-	 * @covers \LiquidLight\Anthology\Provider\MetaTagProvider::addTitle
-	 */
-	public function testAddTitleReadsGettersAndPublicProperties(): void
-	{
-		$withGetters = new class () extends AbstractEntity {
-			public function getSeoTitle(): string
-			{
-				return 'From getter';
-			}
-		};
-
-		$withPublicProperty = new class () extends AbstractEntity {
-			public string $title = 'From property';
-		};
-
-		$subject = $this->createSubject();
-		$subject->addTitle($withGetters);
-		$subject->addTitle($withPublicProperty);
-
-		self::assertSame(
-			[
-				['og:title', 'From getter', [], true],
-				['og:title', 'From property', [], true],
-			],
-			$this->recordedProperties
-		);
 	}
 
 	/**
@@ -259,10 +211,10 @@ class MetaTagProviderTest extends TestCase
 	{
 		$this->createSubject()->assignMetaTags(
 			$this->createRecord(
-				title: 'Title',
 				abstract: 'Abstract',
 				image: $this->createFileReference()
-			)
+			),
+			'Title'
 		);
 
 		self::assertSame(
@@ -308,17 +260,13 @@ class MetaTagProviderTest extends TestCase
 	}
 
 	private function createRecord(
-		mixed $seoTitle = null,
-		mixed $title = null,
 		mixed $seoDescription = null,
 		mixed $abstract = null,
 		mixed $seoImage = null,
 		mixed $image = null
 	): AbstractEntity {
-		return new class ($seoTitle, $title, $seoDescription, $abstract, $seoImage, $image) extends AbstractEntity {
+		return new class ($seoDescription, $abstract, $seoImage, $image) extends AbstractEntity {
 			public function __construct(
-				public mixed $seoTitle,
-				public mixed $title,
 				public mixed $seoDescription,
 				public mixed $abstract,
 				public mixed $seoImage,

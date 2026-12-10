@@ -146,7 +146,7 @@ class AnthologyController extends ActionController
 		;
 
 		$this->view->assign('record', $record);
-		$this->metaTagProvider->assignMetaTags($record);
+		$this->metaTagProvider->assignMetaTags($record, $this->pageTitleProvider->getTitle());
 
 		$this->eventDispatcher->dispatch(
 			new BeforeAnthologySingleViewRenderEvent(

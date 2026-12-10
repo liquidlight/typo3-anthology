@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace LiquidLight\Anthology\Provider;
 
-use Stringable;
+use LiquidLight\Anthology\Helper\PlainTextHelper;
 use Throwable;
 use TYPO3\CMS\Core\MetaTag\MetaTagManagerRegistry;
 use TYPO3\CMS\Core\Text\TextCropper;
@@ -24,19 +24,17 @@ class MetaTagProvider
 	) {
 	}
 
-	public function assignMetaTags(AbstractEntity $record): void
+	public function assignMetaTags(AbstractEntity $record, string $title): void
 	{
 		$this
-			->addTitle($record)
+			->addTitle($title)
 			->addDescription($record)
 			->addImage($record)
 		;
 	}
 
-	public function addTitle(AbstractEntity $record): static
+	public function addTitle(string $title): static
 	{
-		$title = $this->getFirstText($record, ['seoTitle', 'title']);
-
 		if ($title !== '') {
 			$this->addProperty('og:title', $title);
 		}
@@ -117,7 +115,7 @@ class MetaTagProvider
 	protected function getFirstText(AbstractEntity $record, array $properties): string
 	{
 		foreach ($this->getPropertyValues($record, $properties) as $value) {
-			$text = $this->normalise($value);
+			$text = PlainTextHelper::normalise($value);
 
 			if ($text !== '') {
 				return $text;
@@ -125,16 +123,5 @@ class MetaTagProvider
 		}
 
 		return '';
-	}
-
-	protected function normalise(mixed $value): string
-	{
-		if (!is_scalar($value) && !$value instanceof Stringable) {
-			return '';
-		}
-
-		$text = html_entity_decode(strip_tags((string)$value), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-
-		return trim((string)preg_replace('/\s+/u', ' ', $text));
 	}
 }
