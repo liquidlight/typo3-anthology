@@ -11,6 +11,7 @@ use ReflectionClass;
 use RuntimeException;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\View\ViewInterface;
+use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use TYPO3\CMS\Extbase\Persistence\Generic\QueryResult;
 
 class OutputFactory
@@ -52,7 +53,8 @@ class OutputFactory
 		array $settings,
 		array|QueryResult $records,
 		array $paginatedRecords,
-		ViewInterface $view
+		ViewInterface $view,
+		RequestInterface $request
 	): OutputInterface {
 		$outputClass = trim($outputClass, '\\');
 
@@ -73,7 +75,8 @@ class OutputFactory
 			$settings,
 			$records,
 			$paginatedRecords,
-			$view
+			$view,
+			$request
 		);
 
 		return $output;

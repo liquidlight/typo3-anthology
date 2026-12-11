@@ -14,6 +14,7 @@ use Psr\EventDispatcher\EventDispatcherInterface;
 use RuntimeException;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\View\ViewInterface;
+use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 
 /**
  * @covers \LiquidLight\Anthology\Factory\OutputFactory
@@ -71,6 +72,7 @@ class OutputFactoryTest extends TestCase
 	public function testGetOutputInjectsConfigurationIntoTheInstance(): void
 	{
 		$view = $this->createMock(ViewInterface::class);
+		$request = $this->createMock(RequestInterface::class);
 		$settings = ['allowOutputFields' => 'title'];
 		$records = ['a', 'b'];
 		$paginated = ['page' => 1];
@@ -80,7 +82,8 @@ class OutputFactoryTest extends TestCase
 			$settings,
 			$records,
 			$paginated,
-			$view
+			$view,
+			$request
 		);
 
 		self::assertInstanceOf(AttributedOutput::class, $output);
@@ -88,6 +91,7 @@ class OutputFactoryTest extends TestCase
 		self::assertSame($records, $output->records);
 		self::assertSame($paginated, $output->paginatedRecords);
 		self::assertSame($view, $output->view);
+		self::assertSame($request, $output->request);
 	}
 
 	/**
@@ -100,7 +104,8 @@ class OutputFactoryTest extends TestCase
 			[],
 			[],
 			[],
-			$this->createMock(ViewInterface::class)
+			$this->createMock(ViewInterface::class),
+			$this->createMock(RequestInterface::class)
 		);
 
 		self::assertInstanceOf(AttributedOutput::class, $output);
@@ -119,7 +124,8 @@ class OutputFactoryTest extends TestCase
 			[],
 			[],
 			[],
-			$this->createMock(ViewInterface::class)
+			$this->createMock(ViewInterface::class),
+			$this->createMock(RequestInterface::class)
 		);
 	}
 

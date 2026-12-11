@@ -33,6 +33,7 @@ The Output Class
 	use TYPO3\CMS\Core\Http\Response;
 	use TYPO3\CMS\Core\Utility\GeneralUtility;
 	use TYPO3\CMS\Core\View\ViewInterface;
+	use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 	use TYPO3\CMS\Extbase\Persistence\Generic\QueryResult;
 	use TYPO3\CMS\Extbase\Reflection\ObjectAccess;
 
@@ -47,7 +48,8 @@ The Output Class
 			array $settings,
 			array|QueryResult $records,
 			array $paginatedRecords,
-			ViewInterface $view
+			ViewInterface $view,
+			RequestInterface $request
 		): void {
 			$this->settings = $settings;
 			$this->records = $records instanceof QueryResult ? $records->toArray() : $records;
@@ -90,6 +92,7 @@ The Output Class
   - :php:`$records`: in the list view, every record matching the current filters, **not** paginated. In the single view, an array containing only the current record
   - :php:`$paginatedRecords`: in the list view, the values assigned to the view for the current page (the paginator, pagination and so on). In the single view, an array containing only the current record
   - :php:`$view`: the list or single view, already populated with the same values the normal page uses
+  - :php:`$request`: the current Extbase request
 
 - **getResponse()**: Returns the PSR-7 response sent to the browser. Anthology sends it immediately and stops rendering the page.
 

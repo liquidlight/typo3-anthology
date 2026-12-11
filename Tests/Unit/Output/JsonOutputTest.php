@@ -10,6 +10,7 @@ use PHPUnit\Framework\TestCase;
 use TYPO3\CMS\Core\Cache\Frontend\NullFrontend;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\View\ViewInterface;
+use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use TYPO3\CMS\Extbase\Persistence\Generic\QueryResult;
 use TYPO3\CMS\Extbase\Reflection\ReflectionService;
 
@@ -153,7 +154,13 @@ class JsonOutputTest extends TestCase
 	private function createSubject(array $settings, array|QueryResult $records): JsonOutput
 	{
 		$subject = new JsonOutput();
-		$subject->injectConfiguration($settings, $records, [], $this->createMock(ViewInterface::class));
+		$subject->injectConfiguration(
+			$settings,
+			$records,
+			[],
+			$this->createMock(ViewInterface::class),
+			$this->createMock(RequestInterface::class)
+		);
 
 		return $subject;
 	}

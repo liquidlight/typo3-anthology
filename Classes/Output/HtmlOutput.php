@@ -7,6 +7,7 @@ namespace LiquidLight\Anthology\Output;
 use LiquidLight\Anthology\Attribute\AsAnthologyOutput;
 use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\View\ViewInterface;
+use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use TYPO3\CMS\Extbase\Persistence\Generic\QueryResult;
 
 #[AsAnthologyOutput('html', 'LLL:EXT:ll_anthology/Resources/Private/Language/locallang_be.xlf:output.format.html')]
@@ -18,7 +19,8 @@ class HtmlOutput implements OutputInterface
 		array $settings,
 		array|QueryResult $records,
 		array $paginatedRecords,
-		ViewInterface $view
+		ViewInterface $view,
+		RequestInterface $request
 	): void {
 		$this->view = $view;
 	}

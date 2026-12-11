@@ -6,6 +6,7 @@ namespace LiquidLight\Anthology\Output;
 
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\View\ViewInterface;
+use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use TYPO3\CMS\Extbase\Persistence\Generic\QueryResult;
 
 interface OutputInterface
@@ -16,6 +17,7 @@ interface OutputInterface
 		array $settings,
 		array|QueryResult $records,
 		array $paginatedRecords,
-		ViewInterface $view
+		ViewInterface $view,
+		RequestInterface $request
 	): void;
 }

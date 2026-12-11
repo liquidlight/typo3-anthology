@@ -111,7 +111,8 @@ class AnthologyController extends ActionController
 					$this->settings,
 					$this->getRecords(),
 					$paginatedItems,
-					$this->view
+					$this->view,
+					$this->request
 				)->getResponse()
 			);
 		}
@@ -184,7 +185,8 @@ class AnthologyController extends ActionController
 					$this->settings,
 					[$record],
 					[$record],
-					$this->view
+					$this->view,
+					$this->request
 				)->getResponse()
 			);
 		}

@@ -9,6 +9,7 @@ use TYPO3\CMS\Core\Http\JsonResponse;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\View\ViewInterface;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
+use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 use TYPO3\CMS\Extbase\Persistence\Generic\QueryResult;
 use TYPO3\CMS\Extbase\Reflection\ObjectAccess;
 
@@ -23,7 +24,8 @@ class JsonOutput implements OutputInterface
 		array $settings,
 		array|QueryResult $records,
 		array $paginatedRecords,
-		ViewInterface $view
+		ViewInterface $view,
+		RequestInterface $request
 	): void {
 		$this->settings = $settings;
 		$this->records = $records;
