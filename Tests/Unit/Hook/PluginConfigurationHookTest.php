@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiquidLight\Anthology\Tests\Unit\Hook;
 
 use LiquidLight\Anthology\Factory\FilterFactory;
+use LiquidLight\Anthology\Factory\OutputFactory;
 use LiquidLight\Anthology\Factory\RepositoryFactory;
 use LiquidLight\Anthology\Hook\AbstractConfigurationHook;
 use LiquidLight\Anthology\Hook\PluginConfigurationHook;
@@ -157,6 +158,49 @@ class PluginConfigurationHookTest extends TestCase
 		);
 	}
 
+	/**
+	 * @covers \LiquidLight\Anthology\Hook\PluginConfigurationHook::getOutputs
+	 */
+	public function testGetOutputsBuildsAListOfItemsFromTheOutputFactory(): void
+	{
+		$outputFactory = $this->createMock(OutputFactory::class);
+		$outputFactory->method('getOutputs')->willReturn([
+			'json' => 'Vendor\\JsonOutput',
+			'html' => 'Vendor\\HtmlOutput',
+		]);
+		$outputFactory->method('getOutputLabel')->willReturnCallback(
+			static fn (string $output): string => 'Label for ' . $output
+		);
+
+		$recordedCalls = [];
+		$subject = $this->createSubject($recordedCalls, outputFactory: $outputFactory);
+
+		$params = [];
+		$subject->getOutputs($params);
+
+		self::assertSame(
+			[
+				['value' => 'Vendor\\JsonOutput', 'label' => 'Label for Vendor\\JsonOutput'],
+				['value' => 'Vendor\\HtmlOutput', 'label' => 'Label for Vendor\\HtmlOutput'],
+			],
+			$params['items']
+		);
+	}
+
+	/**
+	 * @covers \LiquidLight\Anthology\Hook\PluginConfigurationHook::getOutputs
+	 */
+	public function testGetOutputsReturnsAnEmptyListWhenNoOutputsAreRegistered(): void
+	{
+		$recordedCalls = [];
+		$subject = $this->createSubject($recordedCalls);
+
+		$params = [];
+		$subject->getOutputs($params);
+
+		self::assertSame([], $params['items']);
+	}
+
 	private function createFlexFormService(): FlexFormService
 	{
 		// FlexFormService is a readonly class alias, which PHPUnit's mock
@@ -171,7 +215,8 @@ class PluginConfigurationHookTest extends TestCase
 	private function createSubject(
 		?array &$recordedCalls,
 		array $repositories = [],
-		array $labels = []
+		array $labels = [],
+		?OutputFactory $outputFactory = null
 	): PluginConfigurationHook {
 		$recordedCalls ??= [];
 
@@ -184,6 +229,7 @@ class PluginConfigurationHookTest extends TestCase
 		return new class (
 			$this->createMock(FilterFactory::class),
 			$repositoryFactory,
+			$outputFactory ?? $this->createMock(OutputFactory::class),
 			$this->createFlexFormService(),
 			$this->createMock(ConnectionPool::class),
 			$recordedCalls
@@ -191,11 +237,12 @@ class PluginConfigurationHookTest extends TestCase
 			public function __construct(
 				FilterFactory $filterFactory,
 				RepositoryFactory $repositoryFactory,
+				OutputFactory $outputFactory,
 				FlexFormService $flexFormService,
 				ConnectionPool $connectionPool,
 				private array &$recordedCalls
 			) {
-				parent::__construct($filterFactory, $repositoryFactory, $flexFormService, $connectionPool);
+				parent::__construct($filterFactory, $repositoryFactory, $outputFactory, $flexFormService, $connectionPool);
 			}
 
 			public function getFields(array &$params, array $allowedTypes, ?int $anthologyPluginUid = null): void
