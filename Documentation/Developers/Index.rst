@@ -16,6 +16,7 @@ This section contains comprehensive guides for using the Anthology extension, co
 	Templates
 	ViewHelpers
 	CustomFilters
+	CustomOutputs
 	LinkHandler
 	ExternalRepositories
 	Events

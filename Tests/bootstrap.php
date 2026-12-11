@@ -20,7 +20,17 @@ if (file_exists($autoloadFile)) {
 	}
 }
 
-
+// TYPO3 14 only keeps FlexFormService as a class alias of FlexFormTools, which the
+// class-alias-loader does not apply when running from this extension's own .Build
+if (
+	!class_exists(\TYPO3\CMS\Core\Service\FlexFormService::class)
+	&& class_exists(\TYPO3\CMS\Core\Configuration\FlexForm\FlexFormTools::class)
+) {
+	class_alias(
+		\TYPO3\CMS\Core\Configuration\FlexForm\FlexFormTools::class,
+		\TYPO3\CMS\Core\Service\FlexFormService::class
+	);
+}
 
 // Set up minimal TCA configuration for testing
 global $TCA;

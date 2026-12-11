@@ -10,6 +10,7 @@ use LiquidLight\Anthology\Events\BeforeAnthologyListViewRenderEvent;
 use LiquidLight\Anthology\Events\BeforeAnthologySingleViewRenderEvent;
 use LiquidLight\Anthology\Events\BeforeGetRecordsEvent;
 use LiquidLight\Anthology\Factory\FilterFactory;
+use LiquidLight\Anthology\Factory\OutputFactory;
 use LiquidLight\Anthology\Factory\RepositoryFactory;
 use LiquidLight\Anthology\Provider\MetaTagProvider;
 use LiquidLight\Anthology\Provider\PageTitleProvider;
@@ -53,6 +54,7 @@ class AnthologyController extends ActionController
 		protected RepositoryFactory $repositoryFactory,
 		protected FilterFactory $filterFactory,
 		protected FilterRepository $filterRepository,
+		protected OutputFactory $outputFactory,
 		protected PageTitleProvider $pageTitleProvider,
 		protected RecordHrefLangEventListener $recordHrefLangEventListener,
 		protected PackageManager $packageManager,
@@ -88,7 +90,9 @@ class AnthologyController extends ActionController
 		$this->assignDefaults();
 
 		$this->view->assign('filters', $this->getFilters());
-		$this->view->assignMultiple($this->getPaginatedItems());
+
+		$paginatedItems = $this->getPaginatedItems();
+		$this->view->assignMultiple($paginatedItems);
 
 		$this->eventDispatcher->dispatch(
 			new BeforeAnthologyListViewRenderEvent(
@@ -97,6 +101,21 @@ class AnthologyController extends ActionController
 				$this->request
 			)
 		);
+
+		[$outputFormat, $availableOutputs] = $this->getOutputFormat();
+
+		if ($outputFormat && $availableOutputs) {
+			throw new ImmediateResponseException(
+				$this->outputFactory->getOutput(
+					$availableOutputs[$outputFormat],
+					$this->settings,
+					$this->getRecords(),
+					$paginatedItems,
+					$this->view,
+					$this->request
+				)->getResponse()
+			);
+		}
 
 		return $this->htmlResponse();
 	}
@@ -156,6 +175,21 @@ class AnthologyController extends ActionController
 				$this->request
 			)
 		);
+
+		[$outputFormat, $availableOutputs] = $this->getOutputFormat();
+
+		if ($outputFormat && $availableOutputs) {
+			throw new ImmediateResponseException(
+				$this->outputFactory->getOutput(
+					$availableOutputs[$outputFormat],
+					$this->settings,
+					[$record],
+					[$record],
+					$this->view,
+					$this->request
+				)->getResponse()
+			);
+		}
 
 		return $this->htmlResponse();
 	}
@@ -472,5 +506,27 @@ class AnthologyController extends ActionController
 		unset($activeFilters['init']);
 
 		return count($activeFilters) ? $activeFilters : null;
+	}
+
+	protected function getOutputFormat(): ?array
+	{
+		$outputFormat = $this->request->hasArgument('output')
+			? $this->request->getArgument('output')
+			: null;
+
+		if (!$outputFormat) {
+			return null;
+		}
+
+		$availableOutputs = $this->outputFactory->getOutputs();
+
+		return is_scalar($outputFormat)
+			&& ($availableOutputs[$outputFormat] ?? false)
+			&& in_array(
+				$availableOutputs[$outputFormat],
+				GeneralUtility::trimExplode(',', $this->settings['enableOutputs'] ?? '', true)
+			)
+			? [$outputFormat, $availableOutputs]
+			: null;
 	}
 }
