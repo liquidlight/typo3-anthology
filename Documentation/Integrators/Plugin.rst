@@ -38,6 +38,35 @@ Add plugin to page
 
 - Navigate to the **Filters** tab, and add any required filters. Anthology comes with a set of commonly used filter types already available, see :doc:`Filters` for more information
 
+Output Formats
+--------------
+
+A list view always renders as a normal page. Additional output formats can be enabled for API or JavaScript access, for example to load more results into the page without a full reload.
+
+On the plugin's **Appearance** tab (list mode only):
+
+- **Enable output formats:** Select the formats this plugin may serve. Anthology provides **HTML** (the rendered list template as an HTML response) and **JSON**. Developers can add further formats, see :doc:`../Developers/CustomOutputs`
+- **Enable output fields:** Appears once an output format is enabled. Select the model fields that outputs which support field selection (JSON) may expose. The HTML output renders through the template, so ignores this setting
+
+.. warning::
+   Everything selected in **Enable output fields** is publicly readable by anyone who can request the page. Only select fields that are safe to make public.
+
+Requesting an output format
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Add the :samp:`output` argument to the list page URL, using the format's type (:samp:`html` or :samp:`json`):
+
+.. code-block:: text
+
+	/news?tx_llanthology_anthologyview[output]=json
+
+Any filters, search terms or sorting in the request still apply, so a script can query the list in the same way as a visitor. Keep in mind:
+
+- If the format is not enabled for the plugin, or does not exist, the normal page is returned
+- The JSON output is not paginated - it returns every record matching the current filters, not just the current page
+- Only the fields selected in **Enable output fields** are included. If none are selected, each record is returned as an empty object
+- Relationship fields (images, categories and so on) are not converted by the JSON output and appear as empty objects, select simple fields such as text, numbers and dates
+
 Single View
 ===========
 
