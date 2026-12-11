@@ -4,7 +4,7 @@
 Custom Outputs
 ==============
 
-By default, a list view renders as a normal page. An *output* is an alternative response format for the list, requested with the :samp:`output` argument and enabled per plugin by an integrator (see :doc:`../Integrators/Plugin`). Anthology ships with two outputs, :php:`HtmlOutput` (:samp:`html`) and :php:`JsonOutput` (:samp:`json`), and you can add your own, for example CSV, XML or an iCal feed.
+By default, list and single views render as a normal page. An *output* is an alternative response format for either view, requested with the :samp:`output` argument and enabled per plugin by an integrator (see :doc:`../Integrators/Plugin`). Anthology ships with two outputs, :php:`HtmlOutput` (:samp:`html`) and :php:`JsonOutput` (:samp:`json`), and you can add your own, for example CSV, XML or an iCal feed.
 
 The Components of an Output
 ===========================
@@ -87,9 +87,9 @@ The Output Class
 - **injectConfiguration()**: Called by Anthology before :php:`getResponse()`, to give the output everything it needs:
 
   - :php:`$settings`: the plugin's settings, including :php:`allowOutputFields` (a comma separated list of the fields the integrator selected)
-  - :php:`$records`: every record matching the current filters, **not** paginated
-  - :php:`$paginatedRecords`: the values assigned to the list view for the current page (the paginator, pagination and so on)
-  - :php:`$view`: the list view, already populated with the same values the normal page uses
+  - :php:`$records`: in the list view, every record matching the current filters, **not** paginated. In the single view, an array containing only the current record
+  - :php:`$paginatedRecords`: in the list view, the values assigned to the view for the current page (the paginator, pagination and so on). In the single view, an array containing only the current record
+  - :php:`$view`: the list or single view, already populated with the same values the normal page uses
 
 - **getResponse()**: Returns the PSR-7 response sent to the browser. Anthology sends it immediately and stops rendering the page.
 
@@ -114,7 +114,7 @@ There is nothing further to register. Anthology finds classes with the :php:`AsA
 	  Vendor\MyExtension\:
 		resource: '../Classes/*'
 
-Clear the cache after adding the class. The output then appears in the **Enable output formats** field of every list view plugin.
+Clear the cache after adding the class. The output then appears in the **Enable output formats** field of every Anthology plugin, in both list and single mode.
 
 A few things to be aware of:
 
@@ -127,5 +127,5 @@ Built-in outputs
 
 The :php:`HtmlOutput` and :php:`JsonOutput` classes in :samp:`Classes/Output` are small and are a good reference for writing your own.
 
-- :php:`HtmlOutput` renders the list view template and returns it directly as an HTML response, rather than as part of the page. It does not use :php:`allowOutputFields`
-- :php:`JsonOutput` returns the selected fields of each record as a JSON list. Values are encoded as they are read from the model, so relationships and objects are not converted - add an output of your own if you need them transformed
+- :php:`HtmlOutput` renders the list or single view template and returns it directly as an HTML response, rather than as part of the page. It does not use :php:`allowOutputFields`
+- :php:`JsonOutput` returns the selected fields of each record as a JSON list (a list of one in the single view). Values are encoded as they are read from the model, so relationships and objects are not converted - add an output of your own if you need them transformed

@@ -175,6 +175,20 @@ class AnthologyController extends ActionController
 			)
 		);
 
+		[$outputFormat, $availableOutputs] = $this->getOutputFormat();
+
+		if ($outputFormat && $availableOutputs) {
+			throw new ImmediateResponseException(
+				$this->outputFactory->getOutput(
+					$availableOutputs[$outputFormat],
+					$this->settings,
+					[$record],
+					[$record],
+					$this->view
+				)->getResponse()
+			);
+		}
+
 		return $this->htmlResponse();
 	}
 

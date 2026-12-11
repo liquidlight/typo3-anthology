@@ -92,6 +92,25 @@ class JsonOutputTest extends TestCase
 	/**
 	 * @covers \LiquidLight\Anthology\Output\JsonOutput::getResponse
 	 */
+	public function testSingleViewRecordIsReturnedAsAListOfOne(): void
+	{
+		// The single view passes the current record as a one element array
+		$payload = $this->render(
+			['allowOutputFields' => 'title,seo_title'],
+			[new FixtureRecord('Only', 'Only SEO', 'Hidden abstract')]
+		);
+
+		self::assertCount(1, $payload);
+		self::assertEqualsCanonicalizing(
+			['title' => 'Only', 'seoTitle' => 'Only SEO'],
+			$payload[0]
+		);
+		self::assertTrue(array_is_list($payload));
+	}
+
+	/**
+	 * @covers \LiquidLight\Anthology\Output\JsonOutput::getResponse
+	 */
 	public function testNoRecordsGivesAnEmptyList(): void
 	{
 		self::assertSame([], $this->render(['allowOutputFields' => 'title'], []));

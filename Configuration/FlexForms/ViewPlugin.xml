@@ -205,7 +205,6 @@
 					<settings.enableOutputs>
 						<label>LLL:EXT:ll_anthology/Resources/Private/Language/locallang_be.xlf:output.enableOutputs</label>
 						<description>LLL:EXT:ll_anthology/Resources/Private/Language/locallang_be.xlf:output.enableOutputs.description</description>
-						<displayCond>FIELD:sDEF.settings.mode:=:list</displayCond>
 						<onChange>reload</onChange>
 						<exclude>true</exclude>
 						<config>
@@ -217,12 +216,7 @@
 					<settings.allowOutputFields>
 						<label>LLL:EXT:ll_anthology/Resources/Private/Language/locallang_be.xlf:output.allowOutputFields</label>
 						<description>LLL:EXT:ll_anthology/Resources/Private/Language/locallang_be.xlf:output.allowOutputFields.description</description>
-						<displayCond>
-							<and>
-								<value1>FIELD:sOutput.settings.enableOutputs:REQ:true</value1>
-								<value2>FIELD:sDEF.settings.mode:=:list</value2>
-							</and>
-						</displayCond>
+						<displayCond>FIELD:sOutput.settings.enableOutputs:REQ:true</displayCond>
 						<exclude>true</exclude>
 						<config>
 							<type>select</type>
