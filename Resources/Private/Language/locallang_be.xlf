@@ -83,6 +83,27 @@
 			<trans-unit id="source.sortByDirection.descending">
 				<source>Descending</source>
 			</trans-unit>
+			<trans-unit id="output">
+				<source>Output</source>
+			</trans-unit>
+			<trans-unit id="output.format.html">
+				<source>HTML</source>
+			</trans-unit>
+			<trans-unit id="output.format.json">
+				<source>JSON</source>
+			</trans-unit>
+			<trans-unit id="output.enableOutputs">
+				<source>Enable output formats</source>
+			</trans-unit>
+			<trans-unit id="output.enableOutputs.description">
+				<source>Anthology will always return content on pages, enable additional output formats here for API or Javascript access</source>
+			</trans-unit>
+			<trans-unit id="output.allowOutputFields">
+				<source>Enable output fields</source>
+			</trans-unit>
+			<trans-unit id="output.allowOutputFields.description">
+				<source>Fields exposed by outputs that support field selection. Outputs that render through a template ignore this setting. Only select fields that are safe to make public</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

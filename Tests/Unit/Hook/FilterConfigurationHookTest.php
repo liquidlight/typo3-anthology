@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace LiquidLight\Anthology\Tests\Unit\Hook;
 
 use LiquidLight\Anthology\Factory\FilterFactory;
+use LiquidLight\Anthology\Factory\OutputFactory;
 use LiquidLight\Anthology\Factory\RepositoryFactory;
 use LiquidLight\Anthology\Hook\AbstractConfigurationHook;
 use LiquidLight\Anthology\Hook\FilterConfigurationHook;
@@ -71,6 +72,7 @@ class FilterConfigurationHookTest extends TestCase
 		return new class (
 			$this->createMock(FilterFactory::class),
 			$this->createMock(RepositoryFactory::class),
+			$this->createMock(OutputFactory::class),
 			$this->createFlexFormService(),
 			$this->createMock(ConnectionPool::class),
 			$recordedAllowedTypes
@@ -78,11 +80,12 @@ class FilterConfigurationHookTest extends TestCase
 			public function __construct(
 				FilterFactory $filterFactory,
 				RepositoryFactory $repositoryFactory,
+				OutputFactory $outputFactory,
 				FlexFormService $flexFormService,
 				ConnectionPool $connectionPool,
 				private array &$recordedAllowedTypes
 			) {
-				parent::__construct($filterFactory, $repositoryFactory, $flexFormService, $connectionPool);
+				parent::__construct($filterFactory, $repositoryFactory, $outputFactory, $flexFormService, $connectionPool);
 			}
 
 			public function getFields(array &$params, array $allowedTypes, ?int $anthologyPluginUid = null): void

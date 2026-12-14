@@ -77,9 +77,9 @@ Arguments
 - `array &$registry`
 - `readonly string $registryName`
 
-Dispatched each time a registry's contents are read via `get()`, after duplicates and empty values have been removed. `$registry` is passed by reference and holds the class names collected from the `AsAnthologyFilter`, `AsAnthologyPreFilter` and `AsAnthologyRepository` attributes, so listeners can remove or reorder entries, for example to drop a filter provided by another extension or to control the order in which filters are built. Whatever the listeners leave in `$registry` is returned as-is (no further de-duplication).
+Dispatched each time a registry's contents are read via `get()`, after duplicates and empty values have been removed. `$registry` is passed by reference and holds the class names collected from the `AsAnthologyFilter`, `AsAnthologyPreFilter`, `AsAnthologyRepository` and `AsAnthologyOutput` attributes, so listeners can remove or reorder entries, for example to drop a filter provided by another extension or to control the order in which filters are built. Whatever the listeners leave in `$registry` is returned as-is (no further de-duplication).
 
-`$registryName` is the fully qualified class name of the registry being read (`AnthologyFilterRegistry`, `AnthologyPreFilterRegistry` or `AnthologyRepositoryRegistry`), allowing a listener to target a single registry.
+`$registryName` is the fully qualified class name of the registry being read (`AnthologyFilterRegistry`, `AnthologyPreFilterRegistry`, `AnthologyRepositoryRegistry` or `AnthologyOutputRegistry`), allowing a listener to target a single registry.
 
 .. code-block:: php
 
