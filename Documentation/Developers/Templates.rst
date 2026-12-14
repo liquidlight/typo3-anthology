@@ -39,9 +39,9 @@ To provide templates to the Anthology plugin for specific models, use the follow
 		settings {
 			view {
 				modelname {
-    				templateRootPaths.123456789 = EXT:my_site_package/Resources/Private/Templates/ModelName/
-    				partialRootPaths.123456789 = EXT:my_site_package/Resources/Private/Partials/ModelName/
-    				layoutRootPaths.123456789 = EXT:my_site_package/Resources/Private/Layouts/ModelName/
+					templateRootPaths.123456789 = EXT:my_site_package/Resources/Private/Templates/ModelName/
+					partialRootPaths.123456789 = EXT:my_site_package/Resources/Private/Partials/ModelName/
+					layoutRootPaths.123456789 = EXT:my_site_package/Resources/Private/Layouts/ModelName/
 				}
 			}
 		}

@@ -258,7 +258,7 @@
 - Replace `StandaloneView` with `ViewFactoryInterface` (#26)
 - Remove deprecated constants (#26)
 
-# 1.2.4 
+# 1.2.4
 
 **31st March 2026**
 
@@ -272,7 +272,7 @@
 - Replace direct property access in `PageTitleProvider` with `ObjectAccess::getProperty()`
 
 
-# 1.2.3 
+# 1.2.3
 
 **10th March 2026**
 
@@ -282,7 +282,7 @@
 - Dispatch PSR-14 events from `AnthologyController`
 
 
-# 1.2.2 
+# 1.2.2
 
 **10th March 2026**
 
@@ -296,7 +296,7 @@
 - Display record image in list view (if set)
 
 
-# 1.2.1 
+# 1.2.1
 
 **4th March 2026**
 
@@ -322,7 +322,7 @@
 - Replace cached repository and filter storage with list generated at compilation
 
 
-# 1.1.1 
+# 1.1.1
 
 **22nd January 2026**
 
@@ -331,7 +331,7 @@
 - Fix bug when loading hardcoded filter onfiguration
 
 
-# 1.1.0 
+# 1.1.0
 
 **21st January 2026**
 
@@ -340,7 +340,7 @@
 - Provide option to hardcode repository and filter classes
 
 
-# 1.0.1 
+# 1.0.1
 
 **27th November 2025**
 
@@ -349,7 +349,7 @@
 - Fixes bug in PageTitleService when page title is not set
 
 
-# 1.0.0 
+# 1.0.0
 
 **25th November 2025**
 

@@ -59,9 +59,9 @@ Configuration Breakdown
    - **lastModifiedField**: Field used to determine when the record was last modified. Usually :samp:`tstamp`.
    - **pid**: The UID of the storage page where your records are stored. The provider will only select records from this page.
    - **url**: Defines how to construct the URL for each record:
-      - **pageId**: The UID of the page that will handle the single view (your detail page).
-      - **fieldToParameterMap**: Maps database fields to URL parameters. Here, the :samp:`uid` field is mapped to the :samp:`tx_llanthology_anthologyview[record]` parameter.
-      - **additionalGetParameters**: Additional parameters required for the Anthology plugin to work correctly.
+	  - **pageId**: The UID of the page that will handle the single view (your detail page).
+	  - **fieldToParameterMap**: Maps database fields to URL parameters. Here, the :samp:`uid` field is mapped to the :samp:`tx_llanthology_anthologyview[record]` parameter.
+	  - **additionalGetParameters**: Additional parameters required for the Anthology plugin to work correctly.
 
 Final Steps
 ===========

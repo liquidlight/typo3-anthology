@@ -21,21 +21,21 @@ Arguments
    :widths: 20 20 15 45
 
    * - Argument
-     - Type
-     - Required
-     - Description
+	 - Type
+	 - Required
+	 - Description
    * - ``listPage``
-     - ``int``
-     - No
-     - The UID of the page on which the list view for the current model is configured. If omitted, the current page is used
+	 - ``int``
+	 - No
+	 - The UID of the page on which the list view for the current model is configured. If omitted, the current page is used
    * - ``category``
-     - ``Category``
-     - Yes
-     - The category by which the list view is filtered
+	 - ``Category``
+	 - Yes
+	 - The category by which the list view is filtered
    * - ``class``, ``id``, ``data-*`` etc.
-     - ``string``
-     - No
-     - Standard tag attributes, applied to the rendered ``<a>`` tag
+	 - ``string``
+	 - No
+	 - Standard tag attributes, applied to the rendered ``<a>`` tag
 
 Requirements
 ------------
