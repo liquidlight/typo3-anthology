@@ -1,3 +1,26 @@
+# 3.4.0
+
+**14th December 2026**
+
+#### Feature
+
+- Add conditional active state to category links
+- Provide alternative output formats for list view (#95)
+- Add user configurable output fields for JSON output format (#95)
+- Allow output formats to be enabled on the single view (#95)
+- Add inverse category filter (#99)
+- Add `GetAnthologyRegistryEvent` (#111)
+- [POTENTIALLY BREAKING] Output `og:` meta tags for records with compatible properties (#117)
+
+#### Fix
+
+- Ensure plugin configuration is a string before converting to flexform array
+- SEO title overrides TCA label as page title when set (#107)
+
+#### Refactor
+
+- Remove redundant union return type from FilterInterface::getConstraint()
+
 # 3.3.2
 
 **10th December 2026**
