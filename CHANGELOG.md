@@ -1,3 +1,12 @@
+# 1.3.1
+
+**15th December 2026**
+
+#### Fix
+
+- [SECURITY] Ignore plugin settings that are not in the FlexForm (#124)
+- [SECURITY] [POTENTIALLY BREAKING] Only allow letters and numbers in the "Template" setting (#124)
+
 # 1.3.0
 
 **3rd June 2026**
