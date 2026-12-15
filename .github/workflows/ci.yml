@@ -40,9 +40,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .Build
-          key: build-${{ hashFiles('composer.json', 'composer.lock') }}
+          key: build-2x-${{ hashFiles('composer.json', 'composer.lock') }}
           restore-keys: |
-            build-
+            build-2x-
 
       - name: Install Composer dependencies
         run: composer install ${{ env.COMPOSER_INSTALL_FLAGS }}
@@ -68,10 +68,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .Build
-          key: build-php${{ matrix.php-version }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          key: build-2x-php${{ matrix.php-version }}-${{ hashFiles('composer.json', 'composer.lock') }}
           restore-keys: |
-            build-php${{ matrix.php-version }}-
-            build-
+            build-2x-php${{ matrix.php-version }}-
 
       - name: Install Composer dependencies
         run: composer install ${{ env.COMPOSER_INSTALL_FLAGS }}
