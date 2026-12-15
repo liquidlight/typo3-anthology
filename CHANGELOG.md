@@ -1,3 +1,11 @@
+# 1.3.2
+
+**15th December 2026**
+
+#### Fix
+
+- Stop 1.x CI restoring Composer caches from other release lines (#126)
+
 # 1.3.1
 
 **15th December 2026**
