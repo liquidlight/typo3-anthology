@@ -266,9 +266,23 @@ class AnthologyController extends ActionController
 		$templatePaths->setPartialRootPaths($partialRootPaths);
 
 		// If the template has been set in the plugin settings, add it here
-		if (!empty($this->settings['template'])) {
-			$this->view->getRenderingContext()->setControllerAction($this->settings['template']);
+		$template = $this->getTemplateOverride();
+
+		if ($template !== null) {
+			$this->view->getRenderingContext()->setControllerAction($template);
 		}
+	}
+
+	/**
+	 * The template name comes from the FlexForm, so only a plain name is accepted
+	 */
+	protected function getTemplateOverride(): ?string
+	{
+		$template = $this->settings['template'] ?? null;
+
+		return is_string($template) && preg_match('/^[A-Za-z0-9]+$/D', $template) === 1
+			? $template
+			: null;
 	}
 
 	protected function resolveRootPaths(array $rootPaths): array
