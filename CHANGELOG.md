@@ -1,3 +1,11 @@
+# 2.4.3
+
+**16th December 2026**
+
+#### Fix
+
+- Allow forward slash when validating template names (#130)
+
 # 2.4.2
 
 **15th December 2026**
