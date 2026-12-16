@@ -220,7 +220,7 @@ class AnthologyController extends ActionController
 	{
 		$template = $this->settings['template'] ?? null;
 
-		return is_string($template) && preg_match('/^[A-Za-z0-9]+$/D', $template) === 1
+		return is_string($template) && preg_match('#^[A-Za-z0-9]+(?:/[A-Za-z0-9]+)*$#D', $template) === 1
 			? $template
 			: null;
 	}
