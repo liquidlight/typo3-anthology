@@ -76,11 +76,21 @@ class AnthologyControllerTest extends TestCase
 		);
 	}
 
-	public function testUsesAValidTemplateOverride(): void
+	#[DataProvider('validTemplateProvider')]
+	public function testUsesAValidTemplateOverride(string $template): void
 	{
-		$renderingContext = $this->addTemplatePaths(['template' => 'Grid2']);
+		$renderingContext = $this->addTemplatePaths(['template' => $template]);
 
-		self::assertSame('Grid2', $renderingContext->getControllerAction());
+		self::assertSame($template, $renderingContext->getControllerAction());
+	}
+
+	public static function validTemplateProvider(): array
+	{
+		return [
+			'name' => ['Grid2'],
+			'sub folder' => ['Partners/List'],
+			'nested sub folders' => ['Records/Partners/List'],
+		];
 	}
 
 	#[DataProvider('invalidTemplateProvider')]
@@ -96,8 +106,13 @@ class AnthologyControllerTest extends TestCase
 		return [
 			'empty' => [''],
 			'path traversal' => ['../../../fileadmin/Template'],
-			'sub folder' => ['Grid/Small'],
 			'file extension' => ['Grid.html'],
+			'sub folder with file extension' => ['Grid/Small.html'],
+			'parent folder' => ['Grid/../Small'],
+			'leading slash' => ['/Grid'],
+			'trailing slash' => ['Grid/'],
+			'empty sub folder' => ['Grid//Small'],
+			'backslash' => ['Grid\\Small'],
 			'absolute path' => ['/var/www/html/fileadmin/Grid'],
 			'trailing newline' => ["Grid\n"],
 			'underscore' => ['Grid_Small'],
