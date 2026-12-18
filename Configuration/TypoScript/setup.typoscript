@@ -1,5 +1,5 @@
-lib.renderContentElement = RECORDS
-lib.renderContentElement {
+lib.anthologyRenderContent = RECORDS
+lib.anthologyRenderContent {
 	tables = tt_content
 	source.current = 1
 	dontCheckPid = 1
