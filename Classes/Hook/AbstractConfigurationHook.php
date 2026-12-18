@@ -6,6 +6,7 @@ namespace LiquidLight\Anthology\Hook;
 
 use LiquidLight\Anthology\Factory\FilterFactory;
 use LiquidLight\Anthology\Factory\OutputFactory;
+use LiquidLight\Anthology\Factory\PreFilterFactory;
 use LiquidLight\Anthology\Factory\RepositoryFactory;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -20,6 +21,7 @@ abstract class AbstractConfigurationHook
 
 	public function __construct(
 		protected readonly FilterFactory $filterFactory,
+		protected readonly PreFilterFactory $preFilterFactory,
 		protected readonly RepositoryFactory $repositoryFactory,
 		protected readonly OutputFactory $outputFactory,
 		protected readonly FlexFormService $flexFormService,

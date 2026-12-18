@@ -96,7 +96,7 @@ Add and Configure the Plugin
 		- **Enable Pagination**: Activate or deactivate the pagination.
 
 	**Filters Tab**
-		- Assign pre-configured filter records to the plugin.
+		- Assign filter records to the plugin.
 
 Routing (for Detail Pages)
 ---------------------------

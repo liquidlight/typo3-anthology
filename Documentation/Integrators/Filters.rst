@@ -7,6 +7,8 @@ Filters
 Filtering options
 =================
 
+.. _integrators-filters-filter-mode:
+
 Filter mode
 -----------
 
@@ -37,16 +39,21 @@ Most filters have multiple options for display modes (with the obvious exception
 **Link**
 	Renders a link, this will retain previously selected filters, but it will not retain values which have been entered since the page loaded
 
-Pre-filters
-===========
+Pre-configured filters
+======================
 
-Pre-filters permanently restrict a list view to matching records, independently of any filters the user selects, they are configured on the plugin's "Source" tab in the same way as regular filters. Pre-filters always apply, regardless of the plugin's filter mode.
+Pre-configured filters (known as pre-filters in the code) permanently restrict a list view to matching records. Records are limited to those matching these filters; they are not shown to visitors and cannot be changed or removed by them, although visitors may narrow the results further with their own filters.
+
+They are added in the **Pre-configured Filters** field on the plugin's "Source" tab (list mode only), in the same way as regular filters.
+
+**Pre-configured filter mode**
+	Works like the :ref:`filter mode <integrators-filters-filter-mode>`, but only applies to the pre-configured filters: *Match all* (the default) or *Match any*. The pre-configured filters are combined using this mode, and the result is then combined with any visitor filters, so pre-configured filters always apply, regardless of the plugin's *Filter mode*.
 
 .. note::
-	Only Keyword search, Category and Inverse category filters can currently be used as pre-filters; Date filters aren't yet supported for pre-filtering.
+	Only Keyword search, Category, Inverse category and Curated list filters can currently be used as pre-configured filters; Date filters aren't yet supported. Curated list can only be used as a pre-configured filter.
 
 .. note::
-	A filter's pre-filter value is only shown while editing it from within the plugin's "Source" tab. If the same filter record is opened directly (for example from the page's record list), that value won't be shown or saved. Always edit pre-filters from within the plugin they're configured on.
+	A filter's pre-configured value is only shown while editing it from within the plugin's "Source" tab. If the same filter record is opened directly (for example from the page's record list), that value won't be shown or saved. Always edit pre-configured filters from within the plugin they're configured on.
 
 Available filters
 =================
@@ -79,7 +86,7 @@ Category filters allow users to filter records based upon the records' selected 
 Inverse category
 ----------------
 
-Inverse category filters work like Category filters, but in reverse: records in the selected category are *excluded* from the results. A record is excluded if it has the selected category, even if it also has other categories. It is configured in the same way as a Category filter, and is most useful as a pre-filter to hide a set of records from a list.
+Inverse category filters work like Category filters, but in reverse: records in the selected category are *excluded* from the results. A record is excluded if it has the selected category, even if it also has other categories. It is configured in the same way as a Category filter, and is most useful as a pre-configured filter to hide a set of records from a list.
 
 Date
 ----

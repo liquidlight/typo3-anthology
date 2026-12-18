@@ -11,6 +11,7 @@ use LiquidLight\Anthology\Events\BeforeAnthologySingleViewRenderEvent;
 use LiquidLight\Anthology\Events\BeforeGetRecordsEvent;
 use LiquidLight\Anthology\Factory\FilterFactory;
 use LiquidLight\Anthology\Factory\OutputFactory;
+use LiquidLight\Anthology\Factory\PreFilterFactory;
 use LiquidLight\Anthology\Factory\RepositoryFactory;
 use LiquidLight\Anthology\Provider\MetaTagProvider;
 use LiquidLight\Anthology\Provider\PageTitleProvider;
@@ -53,6 +54,7 @@ class AnthologyController extends ActionController
 	public function __construct(
 		protected RepositoryFactory $repositoryFactory,
 		protected FilterFactory $filterFactory,
+		protected PreFilterFactory $preFilterFactory,
 		protected FilterRepository $filterRepository,
 		protected OutputFactory $outputFactory,
 		protected PageTitleProvider $pageTitleProvider,
@@ -366,7 +368,7 @@ class AnthologyController extends ActionController
 		}
 
 		$constraints = $this->filterFactory->getConstraints($filters, $query);
-		$preFilterConstraints = $this->filterFactory->getConstraints($preFilters, $query);
+		$preFilterConstraints = $this->preFilterFactory->getConstraints($preFilters, $query);
 
 		$constraintModeMethod = $this->getConstraintModeMethod($this->settings['filterMode']);
 		$preFilterConstraintModeMethod = $this->getConstraintModeMethod($this->settings['preFilterMode'] ?? 'and');

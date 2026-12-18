@@ -13,7 +13,7 @@ use TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 
 #[AsAnthologyFilter('llanthology_inversecategory')]
-#[AsAnthologyPreFilter]
+#[AsAnthologyPreFilter('llanthology_inversecategory')]
 class InverseCategoryFilter extends CategoryFilter
 {
 	protected const LABEL = 'LLL:EXT:ll_anthology/Resources/Private/Language/locallang_tca.xlf:tx_anthology_domain_model_filter.filter_type.inverse_category';

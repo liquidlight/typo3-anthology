@@ -24,7 +24,7 @@ The Filter Class
 
 The filter class is responsible for applying the actual query constraint. It must implement the :php:`FilterInterface` (or extend the provided :php:`AbstractFilter`), and must have the :php:`AsAnthologyFilter` attribute.
 
-If your filter should also be selectable as a pre-filter (see :doc:`../Integrators/Filters`), add the :php:`AsAnthologyPreFilter` attribute as well. See :ref:`custom-filters-pre-filters` below.
+If your filter should also be selectable as a pre-filter (shown to integrators as "Pre-configured Filters", see :doc:`../Integrators/Filters`), add the :php:`AsAnthologyPreFilter` attribute as well. See :ref:`custom-filters-pre-filters` below.
 
 Although not required, it is recommended to prefix the name of your filter with the extension in order to avoid clashes with other filters.
 
@@ -129,7 +129,7 @@ This template renders the filter on the website. It's a standard Fluid template.
 Supporting Pre-filters
 =======================
 
-Pre-filters (see :doc:`../Integrators/Filters`) let an integrator permanently restrict a list view to matching records, with a value they configure directly on the pre-filter itself rather than one submitted by a site visitor. To make your filter selectable as a pre-filter, add the :php:`AsAnthologyPreFilter` attribute alongside :php:`AsAnthologyFilter`:
+Pre-filters (shown to integrators as "Pre-configured Filters", see :doc:`../Integrators/Filters`) let an integrator permanently restrict a list view to matching records, with a value they configure directly on the pre-filter itself rather than one submitted by a site visitor. To make your filter selectable as a pre-filter, add the :php:`AsAnthologyPreFilter` attribute with the same filter type as :php:`AsAnthologyFilter`. The two attributes are independent, so a filter that should *only* be available as a pre-filter (like the Curated list filter) can use :php:`AsAnthologyPreFilter` on its own:
 
 .. code-block:: php
 
@@ -137,7 +137,7 @@ Pre-filters (see :doc:`../Integrators/Filters`) let an integrator permanently re
 	use LiquidLight\Anthology\Attribute\AsAnthologyPreFilter;
 
 	#[AsAnthologyFilter('myextension_tag')]
-	#[AsAnthologyPreFilter]
+	#[AsAnthologyPreFilter('myextension_tag')]
 	class TagFilter extends AbstractFilter implements FilterInterface
 	{
 		// ...

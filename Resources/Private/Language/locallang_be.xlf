@@ -50,6 +50,15 @@
 			<trans-unit id="noResultsText.description">
 				<source>Leave blank to use Anthology default</source>
 			</trans-unit>
+			<trans-unit id="preFilters">
+				<source>Pre-configured Filters</source>
+			</trans-unit>
+			<trans-unit id="preFilters.description">
+				<source>Records are limited to those matching these filters. These are not shown to visitors and cannot be changed or removed, though visitors may narrow the results further with additional filters</source>
+			</trans-unit>
+			<trans-unit id="preFilterMode">
+				<source>Pre-configured filter mode</source>
+			</trans-unit>
 			<trans-unit id="filters">
 				<source>Filters</source>
 			</trans-unit>
