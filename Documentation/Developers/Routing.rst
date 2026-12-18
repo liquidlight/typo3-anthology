@@ -20,21 +20,21 @@ Here is an example of a route enhancer for an Anthology detail page:
 	routeEnhancers:
 	  # Single view with slug-based URLs
 	  [UniqueIdentifier]:
-	    type: Extbase
-	    limitToPages:
-	      - 123
-	    extension: LlAnthology
-	    plugin: AnthologyView
-	    routes:
-	      # Single record by slug
-	      - routePath: '/{record}'
-	        _controller: 'Anthology::single'
-	    defaultController: 'Anthology::view'
-	    aspects:
-	      record:
-	        type: PersistedAliasMapper
-	        tableName: tx_myextension_domain_model_item
-	        routeFieldName: slug
+		type: Extbase
+		limitToPages:
+		  - 123
+		extension: LlAnthology
+		plugin: AnthologyView
+		routes:
+		  # Single record by slug
+		  - routePath: '/{record}'
+			_controller: 'Anthology::single'
+		defaultController: 'Anthology::view'
+		aspects:
+		  record:
+			type: PersistedAliasMapper
+			tableName: tx_myextension_domain_model_item
+			routeFieldName: slug
 
 -  :samp:`[uniqueIdentifier]` must be replaced by a unique value; this can be anything so long as it is unique.
 
@@ -45,29 +45,29 @@ And a more general configuration for list view pagination:
 	routeEnhancers:
 	  # Anthology list view - handles pagination
 	  AnthologyList:
-	    type: Extbase
-	    limitToPages:
-	      - 123
-	      - 456
-	    extension: LlAnthology
-	    plugin: AnthologyView
-	    routes:
-	      # List view
-	      - routePath: '/'
-	        _controller: 'Anthology::list'
-	      # List view with pagination
-	      - routePath: '/page-{page}'
-	        _controller: 'Anthology::list'
-	        _arguments:
-	          page: 'currentPage'
-	    defaultController: 'Anthology::list'
-	    defaults:
-	      page: '1'
-	    aspects:
-	      page:
-	        type: StaticRangeMapper
-	        start: '2'
-	        end: '1000'
+		type: Extbase
+		limitToPages:
+		  - 123
+		  - 456
+		extension: LlAnthology
+		plugin: AnthologyView
+		routes:
+		  # List view
+		  - routePath: '/'
+			_controller: 'Anthology::list'
+		  # List view with pagination
+		  - routePath: '/page-{page}'
+			_controller: 'Anthology::list'
+			_arguments:
+			  page: 'currentPage'
+		defaultController: 'Anthology::list'
+		defaults:
+		  page: '1'
+		aspects:
+		  page:
+			type: StaticRangeMapper
+			start: '2'
+			end: '1000'
 
 The list view configuration can be reused across all instances of the Anthology list view as it is not dependent upon a model. Add the list view page UIDs to the :samp:`limitToPages` array.
 

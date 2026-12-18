@@ -110,19 +110,19 @@ To create user-friendly URLs for your detail pages, add a route enhancer to your
 	  ItemSingle:
 	  type: Extbase
 	  limitToPages:
-	    - 123  # Your single view page UID
+		- 123  # Your single view page UID
 	  extension: LlAnthology
 	  plugin: AnthologyView
 	  routes:
-	    # Single record by slug
-	    - routePath: '/{record}'
-	    _controller: 'Anthology::single'
+		# Single record by slug
+		- routePath: '/{record}'
+		_controller: 'Anthology::single'
 	  defaultController: 'Anthology::view'
 	  aspects:
-	    record:
-	    type: PersistedAliasMapper
-	    tableName: tx_myextension_domain_model_item
-	    routeFieldName: slug
+		record:
+		type: PersistedAliasMapper
+		tableName: tx_myextension_domain_model_item
+		routeFieldName: slug
 
 This requires a :samp:`slug` field in your model's table.
 
